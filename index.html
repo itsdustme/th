@@ -3,281 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Hunt (beta)</title>
+<meta name="robots" content="noindex,nofollow">
+<title>Cache Me If You Can</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2a2a24;--mute:#7a766a;--line:#e3dccb;--accent:#2f5d3a;--accent-ink:#fff;--warm:#c4572b;--chip:#ece5d3}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1d18;--card:#24271f;--ink:#efeadb;--mute:#a49f8e;--line:#37392f;--accent:#7fb58a;--accent-ink:#14210f;--warm:#e58a5f;--chip:#2f3228}}
-*{box-sizing:border-box}
+:root{--bg:#f8f0dc;--card:#fffbef;--ink:#23402a;--mute:#77735f;--line:#e4d8b5;--accent:#e4694f;--btn:#264a2e;--btn-ink:#fff;--green:#3d7a4a;--chip:#efe4c4;--def:#4f9a52;--ind:#e0952f;--fod:#3d4fb0;--good:#3d7a4a;--bad:#d4543a;--note:#fbe8a0;--teal:#7fc4b8;--navy:#2e3182;--coral:#e8735a;--sun:#f2d46b;--grass:#7bb662;--plum:#9a7bd0;--disp:"Oswald","Avenir Next Condensed","DIN Condensed","Arial Narrow",Impact,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#13251a;--card:#1b3123;--ink:#f4ead0;--mute:#b3b08f;--line:#2f4a37;--accent:#f08468;--btn:#f4ead0;--btn-ink:#15301f;--green:#8fcf9a;--chip:#25402e;--def:#8fcf9a;--ind:#f0b060;--fod:#9aa8f2;--good:#8fcf9a;--bad:#f08a70;--note:#4a4524}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-main{max-width:520px;margin:0 auto;padding:16px}
-h1{font:600 26px/1.1 Georgia,"Times New Roman",serif;margin:0}
-.beta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--chip);color:var(--mute);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle;font-family:-apple-system,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.tabs{display:flex;gap:6px;background:var(--chip);padding:4px;border-radius:12px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mute);padding:9px;border-radius:9px;font:inherit;font-weight:600}
-.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+main{max-width:520px;margin:0 auto;padding:12px 16px 40px}
+header{text-align:center;margin-bottom:14px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+header svg{display:block;width:100%;height:auto}
+.title{padding:6px 12px 14px}
+h1{font:700 clamp(28px,9.2vw,42px)/1.05 var(--disp);margin:0;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
+.sub{font:500 13px var(--disp);color:var(--mute);letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
 .center{text-align:center}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 0}
-input,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-textarea{resize:vertical}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 button{font:inherit;cursor:pointer}
-button.b,.row button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:10px}
-button.primary{width:100%;border:0;background:var(--accent);color:var(--accent-ink);padding:14px;border-radius:12px;font-weight:700;font-size:17px}
-button.danger{color:var(--warm)}
+button.b{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:10px}
+button.primary{width:100%;border:0;background:var(--btn);color:var(--btn-ink);padding:15px;border-radius:99px;font:600 19px var(--disp);letter-spacing:.08em;text-transform:uppercase}
+button.primary:active{transform:scale(.98)}
 button.link{border:0;background:none;color:var(--mute);text-decoration:underline;padding:8px;display:block;margin:0 auto}
-.row{display:flex;gap:8px}.wrap{flex-wrap:wrap;margin-top:12px}.between{justify-content:space-between;align-items:center}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
-.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute)}
-.tag.ok{background:var(--accent);color:var(--accent-ink)}
-.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chip{background:var(--chip);border-radius:10px;padding:6px 10px;font-weight:600}
-.chip.empty{color:var(--mute);font-weight:400}
-.stoplabel{text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.compass{width:min(78vw,300px);margin:6px auto}
-.compass svg{width:100%;height:auto;display:block}
-#ring,#arrow{transition:transform .3s ease-out;transform-origin:100px 100px}
-.dist{text-align:center;font:600 44px/1.1 Georgia,serif;margin-top:4px}
-.status{text-align:center;font-weight:600;color:var(--accent);margin-top:2px}
+.eyebrow{font:500 13px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.big{font:600 21px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none!important}
-details summary{cursor:pointer;color:var(--mute);font-size:14px;margin:8px 0}
-.big{font:600 22px/1.3 Georgia,serif}
+
+/* stamp trail */
+.trail{display:flex;justify-content:center;gap:10px;margin:6px 0 10px}
+.dot{width:46px;height:46px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;font:600 20px var(--disp);color:var(--mute);background:var(--card);position:relative}
+.dot.now{border:3px solid var(--btn);color:var(--btn);animation:pulse 1.8s ease-in-out infinite;font-size:22px}
+.dot.done{border:2px solid var(--ink);color:#23402a;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink);transform:rotate(-6deg);animation:pop .5s ease-out;font-size:22px}
+.dot.done:nth-child(even){transform:rotate(5deg)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(38,74,46,.4)}50%{box-shadow:0 0 0 8px rgba(38,74,46,0)}}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg);opacity:0}60%{transform:scale(1.15) rotate(4deg)}100%{opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+/* sticker words */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px;min-height:8px}
+.chip{border:2px solid #23402a;color:#23402a;border-radius:99px;padding:3px 12px;font-weight:700;animation:pop .45s ease-out}
+.chip:nth-child(odd){transform:rotate(-1.5deg)}.chip:nth-child(even){transform:rotate(1.5deg)}
+
+.stoplabel{text-align:center;font:500 14px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hintnote{background:var(--note);color:#2b2a14;border:1px solid rgba(0,0,0,.12);border-radius:6px 18px 6px 18px;padding:14px 16px;margin:8px 0 14px;transform:rotate(-.8deg);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.hintnote .eyebrow{color:#6d6638}
+.hintnote .txt{font:500 21px/1.35 "Bradley Hand","Noteworthy","Marker Felt","Segoe Print",Georgia,cursive;margin:0}
+
+.compass{width:min(74vw,290px);margin:4px auto 0}
+.compass svg{width:100%;height:auto;display:block}
+#ring,#arrow{transform-origin:100px 100px;will-change:transform}
+.dist{text-align:center;font:600 34px/1.1 var(--disp);margin-top:4px}
+.status{text-align:center;font:600 22px/1.3 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin-top:6px;min-height:28px}
+.acc{text-align:center;font-size:13px;color:var(--mute);margin-top:4px}
+.arrived{animation:pop .5s ease-out;border:2px solid var(--btn)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:12px 20px;border-radius:99px;font:600 18px var(--disp);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;animation:pop .35s ease-out;max-width:90vw;text-align:center}
+.bit{position:fixed;top:0;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
+
+/* puzzle */
+.clue{font:600 21px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.clue span{border-radius:6px;padding:0 2px;transition:background .3s}
+.show-def .def{background:color-mix(in srgb,var(--def) 28%,transparent);box-shadow:inset 0 -3px 0 var(--def)}
+.show-ind .ind{background:color-mix(in srgb,var(--ind) 30%,transparent);box-shadow:inset 0 -3px 0 var(--ind)}
+.show-fod .fod{background:color-mix(in srgb,var(--fod) 22%,transparent);box-shadow:inset 0 -3px 0 var(--fod)}
+.pills{display:flex;gap:8px;margin:12px 0 4px}
+.pill{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 4px;border-radius:99px;font:600 15px var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.pill.on.def{border-color:var(--def)}.pill.on.ind{border-color:var(--ind)}.pill.on.fod{border-color:var(--fod)}
+.hint{border-left:6px solid var(--line);background:var(--chip);border-radius:6px 14px 14px 6px;padding:10px 12px;margin-top:8px;animation:pop .35s ease-out}
+.hint.def{border-color:var(--def)}.hint.ind{border-color:var(--ind)}.hint.fod{border-color:var(--fod)}
+.hint b{display:block;font:500 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.letters{font:700 24px/1.3 var(--disp);letter-spacing:.3em;margin-top:6px;white-space:nowrap}
+.boxwrap{position:relative;margin:14px 0 10px}
+.boxes{display:flex;gap:4px;justify-content:center}
+.bx{width:min(8.6vw,34px);height:46px;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font:600 24px var(--disp);background:var(--bg)}
+.bx.f{border-color:var(--btn)}
+.boxes.shake{animation:shake .45s}
+.boxes.bad .bx{border-color:var(--bad)}
+.boxes.good .bx{border-color:var(--good);background:color-mix(in srgb,var(--good) 22%,var(--bg));animation:pop .5s ease-out}
+.ghost{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.msg{text-align:center;font-weight:700;min-height:24px;margin-top:8px}
+.msg.bad{color:var(--bad)}
+.win{animation:pop .6s ease-out;text-align:center;border:3px solid var(--good)}
 </style>
 </head>
 <body>
 <main>
-<header><h1>The Hunt<span class="beta">beta</span></h1></header>
-<div class="tabs"><button id="t-hunt" class="on">Hunt</button><button id="t-setup">Setup</button></div>
+<header>
+  <svg viewBox="0 0 400 96" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="96" fill="#fbf4df"/>
+    <path d="M0 64 Q30 40 80 54 T190 50 T290 38 T400 52 L400 96 L0 96Z" fill="#2e3182"/>
+    <rect y="66" width="400" height="30" fill="#7fc4b8"/>
+    <g fill="none" stroke="#2e3182" stroke-width="2" stroke-linecap="round"><path d="M24 80q5-5 10 0t10 0t10 0"/><path d="M300 84q5-5 10 0t10 0t10 0"/><path d="M170 88q5-5 10 0t10 0t10 0"/></g>
+    <g fill="none" stroke="#e8735a" stroke-linecap="round"><path d="M0 62H400" stroke-width="4"/><path d="M110 18V70M262 18V70" stroke-width="6"/><path d="M0 50Q55 20 110 20Q186 56 262 20Q330 20 400 50" stroke-width="3"/><path d="M40 62V40M75 62V28M150 62V40M186 62V44M222 62V40M300 62V28M340 62V36" stroke-width="1.5"/></g>
+    <g fill="#e8735a"><circle cx="56" cy="14" r="0"/></g>
+  </svg>
+  <div class="title"><h1>Cache Me If You Can</h1><div class="sub">A self-guided adventure</div></div>
+</header>
 
-<section id="v-hunt">
-  <div class="chips" id="board"></div>
+<div class="trail" id="trail"></div>
+<div class="chips" id="board"></div>
 
-  <div id="pre" class="card center">
-    <div class="big">Ready when you are</div>
-    <p class="note">Tap start, then allow location and motion access when your phone asks.</p>
-    <button class="primary" id="start">Start compass</button>
-    <p class="note" id="sensorNote"></p>
+<div id="pre" class="card center">
+  <div class="big">Ready when you are</div>
+  <p class="note">Tap start, then allow location and motion access when your phone asks.</p>
+  <button class="primary" id="start">Start compass</button>
+  <p class="note" id="sensorNote"></p>
+</div>
+
+<div id="stopWrap" hidden>
+  <div class="stoplabel" id="stopLabel"></div>
+  <div class="hintnote" id="clueCard"><div class="eyebrow">Your hint</div><p class="txt" id="clueText"></p></div>
+  <div class="compass">
+    <svg viewBox="0 0 200 200" aria-label="Compass arrow">
+      <defs><radialGradient id="dial" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="var(--card)"/><stop offset="1" stop-color="var(--chip)"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="96" fill="url(#dial)" stroke="#7fc4b8" stroke-width="6"/>
+      <g id="ring">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="1 17.4" opacity=".7"/>
+        <text x="100" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#e8735a">N</text>
+      </g>
+      <g id="arrow"><polygon id="arrowShape" points="100,30 126,120 100,104 74,120" fill="#3b6fa8" stroke="#23402a" stroke-width="3" stroke-linejoin="round"/></g>
+      <circle cx="100" cy="100" r="7" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    </svg>
   </div>
-
-  <div id="stopWrap" hidden>
-    <div class="stoplabel" id="stopLabel"></div>
-    <div class="compass">
-      <svg viewBox="0 0 200 200" aria-label="Compass arrow">
-        <g id="ring">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-width="3"/>
-          <circle cx="100" cy="100" r="92" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="1 17.9" />
-          <text x="100" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mute)">N</text>
-        </g>
-        <g id="arrow"><polygon points="100,34 124,118 100,104 76,118" fill="var(--accent)"/></g>
-        <circle cx="100" cy="100" r="5" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
-      </svg>
-    </div>
-    <div class="dist" id="dist"></div>
-    <div class="status" id="status"></div>
-    <div class="note center" id="acc"></div>
-
-    <div class="card" id="hintCard" hidden style="margin-top:14px">
-      <div class="eyebrow">You're in the area</div>
-      <p class="big" id="hintText" style="margin:0 0 12px"></p>
-      <button class="primary" id="foundBtn">Found it</button>
-    </div>
-    <button class="link" id="hereBtn">I'm here (skip the compass)</button>
+  <div class="dist" id="dist"></div>
+  <div class="status" id="status"></div>
+  <div class="acc" id="acc"></div>
+  <div class="card arrived" id="hintCard" hidden style="margin-top:14px">
+    <div class="eyebrow">&#127919; You're in the area</div>
+    <p class="big" id="hintText" style="margin:0 0 12px"></p>
+    <button class="primary" id="foundBtn">Found it!</button>
   </div>
+  <button class="link" id="hereBtn">I'm here (skip the compass)</button>
+</div>
 
-  <div id="finalWrap" hidden>
-    <div class="card">
-      <div class="eyebrow">Your clue</div>
-      <p class="big" id="finalClue" style="margin:0 0 12px"></p>
-      <label for="ans">What's the answer?</label>
-      <input id="ans" autocomplete="off" autocapitalize="characters">
-      <div style="margin-top:10px"><button class="primary" id="checkBtn">Check</button></div>
-      <p class="note" id="ansMsg"></p>
+<div id="finalWrap" hidden>
+  <div class="card" id="clueBox">
+    <div class="eyebrow">&#128273; The clue</div>
+    <p class="clue" id="finalClue" style="margin:0"></p>
+    <div class="pills">
+      <button class="pill def" id="pDef">Definition</button>
+      <button class="pill ind" id="pInd">Indicator</button>
+      <button class="pill fod" id="pFod">Fodder</button>
     </div>
-    <div class="card center" id="win" hidden><p class="big" id="winText" style="margin:0"></p></div>
+    <div id="hints"></div>
+    <button class="link" id="lettersBtn" hidden>Still stuck? Show me the letters</button>
   </div>
-
-  <details id="testBox" class="card">
-    <summary>Test mode (try it from home)</summary>
-    <label><input type="checkbox" id="testOn" style="width:auto;margin-right:8px">Use a pretend location and compass</label>
-    <label>Pretend location ("lat, lng")<input id="testCoords" placeholder="37.7749, -122.4194"></label>
-    <label>Pretend heading: <span id="hv">0</span> degrees<input id="testHead" type="range" min="0" max="359" value="0"></label>
-    <div class="row wrap">
-      <button class="b" id="testAway">Put me 1,000 ft south of this stop</button>
-      <button class="b" id="testAt">Put me at this stop</button>
-    </div>
-    <p class="note">Real location only works on a hosted copy of this page opened on your phone.</p>
-  </details>
-  <button class="link" id="restart">Start the hunt over</button>
-</section>
-
-<section id="v-setup" hidden>
   <div class="card">
-    <div class="eyebrow">Hunt settings</div>
-    <label>Final answer<input id="s-answer"></label>
-    <label>Message shown when she gets it<textarea id="s-msg" rows="3"></textarea></label>
-    <label>Default area radius (ft). The hint appears once you're this close.<input id="s-radius" type="number" inputmode="numeric"></label>
-    <p class="note" id="readiness"></p>
+    <div class="eyebrow">Your answer (10)</div>
+    <div class="boxwrap">
+      <div class="boxes" id="boxes"></div>
+      <input id="ans" class="ghost" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your answer">
+    </div>
+    <button class="primary" id="checkBtn">Check</button>
+    <div class="msg" id="ansMsg"></div>
   </div>
-  <div id="stops"></div>
-  <button class="primary" id="addStop" style="margin-bottom:12px">Add a stop</button>
+  <div class="card win" id="win" hidden><p class="big" id="winText" style="margin:0"></p></div>
+</div>
 
-  <div class="card">
-    <div class="eyebrow">Move your setup to another device</div>
-    <div class="row wrap" style="margin-top:0"><button class="b" id="exp">Make setup code</button><button class="b" id="imp">Load setup code</button><button class="b danger" id="wipe">Clear everything</button></div>
-    <textarea id="code" rows="4" placeholder="Setup code appears here. To load one, paste it here and tap Load." style="margin-top:10px"></textarea>
-    <p class="note" id="codeMsg"></p>
-  </div>
-</section>
+<details id="dbg" class="card" hidden>
+  <summary>Debug (not for the hunt)</summary>
+  <label style="display:block;margin-top:8px"><input type="checkbox" id="testOn" style="width:auto;margin-right:8px">Use a pretend location and compass</label>
+  <label style="display:block;margin-top:8px">Pretend location ("lat, lng")<input id="testCoords" placeholder="37.7749, -122.4194"></label>
+  <label style="display:block;margin-top:8px">Pretend heading: <span id="hv">0</span> degrees<input id="testHead" type="range" min="0" max="359" value="0"></label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="b" id="testAway">1,000 ft south of this stop</button><button class="b" id="testAt">At this stop</button><button class="b" id="jump">Jump to puzzle</button><button class="b" id="restart">Start over</button></div>
+</details>
 </main>
+<div id="toast" hidden></div>
 
 <script>
 const $=s=>document.querySelector(s);
-const KEY='hunt-beta-v1';
 const FT=3.28084;
-const DEFAULT={
-  settings:{answer:'GIRLFRIEND',finalMsg:'You solved it. Will you be my girlfriend?',radius:150},
-  stops:[
-    {piece:'Partner:',hint:'Sample hint: find a bench with a view and look underneath it.',lat:null,lng:null,radius:null},
-    {piece:'lass,',hint:'Sample question: what color is the door nearest to you?',lat:null,lng:null,radius:null},
-    {piece:'parry',hint:'',lat:null,lng:null,radius:null},
-    {piece:'holding',hint:'',lat:null,lng:null,radius:null},
-    {piece:'Rhode Island (10)',hint:'',lat:null,lng:null,radius:null}
-  ],
-  progress:{idx:0,revealed:false,found:[]}
-};
-let S;
-function load(){try{const t=localStorage.getItem(KEY);if(t){S=JSON.parse(t);if(S&&S.stops&&S.settings&&S.progress)return}}catch(e){}S=JSON.parse(JSON.stringify(DEFAULT))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-load();
+const DEBUG=location.hash==='#debug';
+window.addEventListener('hashchange',()=>location.reload());
 
-/* ---------- math ---------- */
+/* ---- the hunt ---- */
+const CFG={
+  answer:'GIRLFRIEND',
+  finalMsg:"You solved it. Will you be my girlfriend?",
+  stops:[
+    {icon:"🪞",piece:"Nerdy, resilient, endearing,",
+     hint:"As bright as a flash in the pan, find the seat that let us see ourselves.",
+     arrive:"Sit for a second. What do you see?",
+     lat:37.771817,lng:-122.451949,radius:200},
+    {icon:"🌸",piece:"inventive, delicious, lovable,",
+     hint:"Every visit we stopped to see how things grew and bloomed, just like us. Find the garden beside the glass house.",
+     arrive:"Find the best spot in the garden.",
+     lat:37.772561,lng:-122.459171,radius:150},
+    {icon:"🍵",piece:"rad, funny,",
+     hint:"Roasted, not green: your favorite tea is waiting, in a café whose name means ‘I’m home.’ Now I can finally say it.",
+     arrive:"Refuel here. Enjoy your tea, then check the compass.",
+     lat:37.7650291,lng:-122.4661625,radius:120},
+    {icon:"💐",piece:"gorgeous, intelligent,",
+     hint:"Head east to Cole, where a Luke is waiting. Pick up something that blooms.",
+     arrive:"Pick out something that makes you smile.",
+     lat:37.7650139,lng:-122.4496722,radius:120},
+    {icon:"💃",piece:"initially perplexed: what I hope you'll be (10)",
+     hint:"Cha-cha-cha your way to the table we once shared with your doppelganger. Two Kathys, one table, one nervous guy.",
+     arrive:"Look for me.",
+     lat:37.769266,lng:-122.4519974,radius:100}
+  ],
+  puzzle:{
+    fodder:["Nerdy","resilient","endearing","inventive","delicious","lovable","rad","funny","gorgeous","intelligent"],
+    indicators:["initially","perplexed"],
+    definition:"what I hope you'll be",
+    hints:{
+      def:"The definition says plainly what the answer means. It's the part at the end of the clue: “what I hope you'll be.”",
+      ind:"Indicators tell you what to do. “Initially” says to take the first letters. “Perplexed” says the result is jumbled, so mix it up.",
+      fod:"The fodder is the raw material to work on: the ten adjectives. Take the first letter of each, in order."
+    }
+  }
+};
+
+/* ---- progress (kept in this phone's browser) ---- */
+const KEY='hunt-final-v2';
+let P={idx:0,revealed:false,found:[],hints:{def:false,ind:false,fod:false,letters:false},tries:0,solved:false};
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&Array.isArray(o.found))P=Object.assign(P,o)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* ---- math ---- */
 const rad=x=>x*Math.PI/180;
 function dist(a,b){const R=6371000,dl=rad(b.lat-a.lat),dg=rad(b.lng-a.lng);const s=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
 function bearing(a,b){const y=Math.sin(rad(b.lng-a.lng))*Math.cos(rad(b.lat));const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lng-a.lng));return(Math.atan2(y,x)*180/Math.PI+360)%360}
-function cardinal(b){return['N','NE','E','SE','S','SW','W','NW'][Math.round(b/45)%8]}
-function fmt(m){const ft=m*FT;if(ft<1000)return Math.round(ft/5)*5+' ft';return(ft/5280).toFixed(ft<10560?2:1)+' mi'}
-function parseCoords(t){const m=String(t).match(/(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);if(!m)return null;const lat=+m[1],lng=+m[2];if(Math.abs(lat)>90||Math.abs(lng)>180)return null;return{lat,lng}}
-function offsetSouth(p,meters){return{lat:p.lat-meters/111320,lng:p.lng}}
+const cardinal=b=>['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(b/45)%8];
+function fmt(m){const ft=m*FT;return ft<1000?Math.round(ft/5)*5+' ft':(ft/5280).toFixed(2)+' mi'}
+const cleanLetters=t=>String(t).toUpperCase().replace(/[^A-Z]/g,'');
 
-/* ---------- tabs ---------- */
-function show(v){$('#v-hunt').hidden=v!=='hunt';$('#v-setup').hidden=v!=='setup';$('#t-hunt').classList.toggle('on',v==='hunt');$('#t-setup').classList.toggle('on',v==='setup');if(v==='setup')renderSetup();else renderHunt()}
-$('#t-hunt').onclick=()=>show('hunt');$('#t-setup').onclick=()=>show('setup');
+/* ---- fun bits ---- */
+const PAL=['#e8735a','#f2d46b','#7fc4b8','#7bb662','#9a7bd0'];
+function warmth(t){const S=[[58,124,165],[242,212,107],[232,115,90]];let a,b,u;if(t<.5){a=S[0];b=S[1];u=t/.5}else{a=S[1];b=S[2];u=(t-.5)/.5}return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')+')'}
+function confetti(n){const cols=['#e8735a','#f2d46b','#7fc4b8','#7bb662','#9a7bd0','#2e3182'];
+  for(let i=0;i<(n||48);i++){const d=document.createElement('div');d.className='bit';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';d.style.borderRadius=i%3?'2px':'50%';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},2600)}
+function buzz(){try{navigator.vibrate&&navigator.vibrate([80,40,80])}catch(e){}}
 
-/* ---------- setup ---------- */
-function geoErr(e){return e&&e.code===1?'Location is blocked here. Allow it for this site, or open the hosted copy on your phone.':'Could not get a location from this page. Open the hosted copy on your phone and try there.'}
-function renderSetup(){
-  $('#s-answer').value=S.settings.answer;$('#s-msg').value=S.settings.finalMsg;$('#s-radius').value=S.settings.radius;
-  const wrap=$('#stops');wrap.innerHTML='';
-  S.stops.forEach((st,i)=>{
-    const c=document.createElement('div');c.className='card';
-    c.innerHTML=`<div class="row between"><b>Stop ${i+1}</b><span class="tag" data-tag></span></div>
-    <label>Clue piece (she collects this when she finds the spot)<input data-f="piece"></label>
-    <label>Hint or question (shown when you arrive)<textarea data-f="hint" rows="3"></textarea></label>
-    <label>Location, pasted as "lat, lng" from Maps<input data-f="coords" inputmode="decimal" placeholder="37.7749, -122.4194"></label>
-    <label>Area radius for this stop (ft, optional)<input data-f="radius" type="number" inputmode="numeric"></label>
-    <div class="row wrap"><button data-a="here">Use my location</button><button data-a="up">Up</button><button data-a="down">Down</button><button data-a="del" class="danger">Remove</button></div>
-    <div class="note" data-msg></div>`;
-    c.querySelector('[data-f=piece]').value=st.piece||'';
-    c.querySelector('[data-f=hint]').value=st.hint||'';
-    c.querySelector('[data-f=coords]').value=st.lat!=null?st.lat+', '+st.lng:'';
-    c.querySelector('[data-f=radius]').value=st.radius||'';
-    const tag=()=>{const t=c.querySelector('[data-tag]');const ok=st.lat!=null;t.textContent=ok?'location set':'no location';t.classList.toggle('ok',ok)};tag();
-    c.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;
-      if(f==='coords'){const p=parseCoords(e.target.value);st.lat=p?p.lat:null;st.lng=p?p.lng:null;tag();readiness()}
-      else if(f==='radius'){st.radius=+e.target.value||null}
-      else st[f]=e.target.value;
-      save()});
-    c.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
-      if(a==='del'){S.stops.splice(i,1)}
-      else if(a==='up'&&i>0){[S.stops[i-1],S.stops[i]]=[S.stops[i],S.stops[i-1]]}
-      else if(a==='down'&&i<S.stops.length-1){[S.stops[i+1],S.stops[i]]=[S.stops[i],S.stops[i+1]]}
-      else if(a==='here'){const msg=c.querySelector('[data-msg]');msg.textContent='Finding you...';
-        if(!navigator.geolocation){msg.textContent=geoErr();return}
-        navigator.geolocation.getCurrentPosition(p=>{st.lat=+p.coords.latitude.toFixed(6);st.lng=+p.coords.longitude.toFixed(6);save();renderSetup()},err=>{msg.textContent=geoErr(err)},{enableHighAccuracy:true,timeout:20000});return}
-      save();renderSetup()});
-    wrap.appendChild(c)});
-  readiness();
-}
-function readiness(){const n=S.stops.filter(s=>s.lat!=null).length;$('#readiness').textContent=n+' of '+S.stops.length+' stops have a location.'}
-$('#s-answer').oninput=e=>{S.settings.answer=e.target.value;save()};
-$('#s-msg').oninput=e=>{S.settings.finalMsg=e.target.value;save()};
-$('#s-radius').oninput=e=>{S.settings.radius=+e.target.value||150;save()};
-$('#addStop').onclick=()=>{S.stops.push({piece:'',hint:'',lat:null,lng:null,radius:null});save();renderSetup()};
-$('#exp').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({settings:S.settings,stops:S.stops}))));$('#code').value=c;
-  try{navigator.clipboard.writeText(c).then(()=>{$('#codeMsg').textContent='Copied. Paste it into the other device and tap Load.'},()=>{$('#codeMsg').textContent='Select the code above and copy it.'})}catch(e){$('#codeMsg').textContent='Select the code above and copy it.'}};
-$('#imp').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim()))));if(!o.stops||!o.settings)throw 0;S.settings=o.settings;S.stops=o.stops;S.progress={idx:0,revealed:false,found:[]};save();renderSetup();$('#codeMsg').textContent='Loaded.'}catch(e){$('#codeMsg').textContent='That code did not work.'}};
-$('#wipe').onclick=()=>{if($('#wipe').dataset.sure){S=JSON.parse(JSON.stringify(DEFAULT));save();delete $('#wipe').dataset.sure;$('#wipe').textContent='Clear everything';renderSetup()}else{$('#wipe').dataset.sure=1;$('#wipe').textContent='Tap again to confirm'}};
-
-/* ---------- sensors ---------- */
-let geoMsg='',pos=null,heading=null,sensing=false,watchId=null,test={on:false,pos:null,heading:0};
+/* ---- sensors ---- */
+let geoMsg='',pos=null,heading=null,sensing=false,test={on:false,pos:null,heading:0};
 const curPos=()=>test.on?test.pos:pos;
 const curHeading=()=>test.on?test.heading:heading;
+const geoErr=e=>e&&e.code===1?'Location is blocked. Allow it for this site in Safari settings, then reload.':'Could not get a location. Make sure Location Services is on.';
 function onOri(e){let h=null;
   if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
   else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=(360-e.alpha)%360;
   if(h!=null){heading=h;updateLive()}}
 $('#start').onclick=async()=>{
-  const note=$('#sensorNote');note.textContent='';
+  const note=$('#sensorNote');note.textContent='';note.style.color='';
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')note.textContent='Compass access was denied, so the arrow will point relative to north.'}}catch(e){}
   window.addEventListener('deviceorientationabsolute',onOri,true);window.addEventListener('deviceorientation',onOri,true);
   if(!navigator.geolocation){note.textContent=geoErr();return}
-  sensing=true;geoMsg='';$('#sensorNote').style.color='';renderHunt();
-  watchId=navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};updateLive()},err=>{geoMsg=geoErr(err)+' (error '+err.code+')';if(err.code===1){sensing=false;$('#sensorNote').textContent=geoMsg;$('#sensorNote').style.color='var(--warm)';renderHunt()}else{updateLive()}},{enableHighAccuracy:true,maximumAge:5000,timeout:60000});
+  sensing=true;geoMsg='';renderHunt();
+  navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};updateLive()},
+    err=>{geoMsg=geoErr(err)+' (error '+err.code+')';if(err.code===1){sensing=false;note.textContent=geoMsg;note.style.color='var(--warm)';renderHunt()}else updateLive()},
+    {enableHighAccuracy:true,maximumAge:5000,timeout:60000});
 };
 
-/* ---------- hunt ---------- */
-let rot=0,ringRot=0;
-function spin(el,cur,target){const d=((target-cur)%360+540)%360-180;const n=cur+d;el.style.transform='rotate('+n+'deg)';return n}
-function cleanLetters(t){return String(t).toUpperCase().replace(/[^A-Z]/g,'')}
+/* ---- smooth compass ---- */
+let rot=0,ringRot=0,tArrow=0,tRing=0;
+const sd=(t,c)=>((t-c)%360+540)%360-180;
+function frame(){rot+=sd(tArrow,rot)*0.2;ringRot+=sd(tRing,ringRot)*0.2;
+  if(!$('#stopWrap').hidden){$('#arrow').style.transform='rotate('+rot+'deg)';$('#ring').style.transform='rotate('+ringRot+'deg)'}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---- hunt screens ---- */
+function renderTrail(){const t=$('#trail');t.innerHTML='';
+  CFG.stops.forEach((s,i)=>{const d=document.createElement('div');d.className='dot'+(i<P.idx?' done':i===P.idx?' now':'');d.textContent=i<P.idx?s.icon:String(i+1);if(i<P.idx)d.style.background=PAL[i%PAL.length];t.appendChild(d)})}
 function renderHunt(){
-  const P=S.progress,n=S.stops.length,done=P.idx>=n;
+  const n=CFG.stops.length,done=P.idx>=n,live=sensing||test.on;
+  renderTrail();
   $('#board').innerHTML='';
-  S.stops.forEach((s,i)=>{const d=document.createElement('span');const got=i<P.found.length;d.className='chip'+(got?'':' empty');d.textContent=got?P.found[i]:'...';$('#board').appendChild(d)});
-  const live=sensing||test.on;
+  P.found.forEach((w,i)=>{const d=document.createElement('span');d.className='chip';d.style.background=PAL[i%PAL.length];d.textContent=w;$('#board').appendChild(d)});
+  $('#board').hidden=done;
   $('#pre').hidden=live||done;
   $('#stopWrap').hidden=!live||done;
   $('#finalWrap').hidden=!done;
-  if(done){$('#finalClue').textContent=P.found.join(' ');return}
-  const st=S.stops[P.idx];
+  $('#clueCard').hidden=done||!live;
+  if(done){renderPuzzle();return}
+  const st=CFG.stops[P.idx];
   $('#stopLabel').textContent='Stop '+(P.idx+1)+' of '+n;
+  $('#clueText').textContent=st.hint;
+  $('#hintText').textContent=st.arrive||'Look around for the spot.';
   $('#hintCard').hidden=!P.revealed;
-  $('#hintText').textContent=st.hint||'Look around for the spot.';
   $('#hereBtn').hidden=P.revealed;
   updateLive();
 }
 function updateLive(){
-  const P=S.progress;if(P.idx>=S.stops.length||$('#stopWrap').hidden)return;
-  const st=S.stops[P.idx],p=curPos();
+  if(P.idx>=CFG.stops.length||$('#stopWrap').hidden)return;
+  const st=CFG.stops[P.idx],p=curPos();
   if(P.revealed){$('#dist').textContent='';$('#status').textContent='';$('#acc').textContent='';return}
-  if(st.lat==null){$('#dist').textContent='No location set';$('#status').textContent='Add coordinates in Setup, or tap "I\'m here".';$('#acc').textContent='';return}
-  if(!p){$('#dist').textContent='Finding you...';$('#status').textContent=geoMsg||'Waiting for GPS. Step outside if you are indoors.';$('#acc').textContent='';return}
-  const d=dist(p,st),b=bearing(p,st),h=curHeading(),r=(st.radius||S.settings.radius)/FT;
-  rot=spin($('#arrow'),rot,b-(h||0));ringRot=spin($('#ring'),ringRot,-(h||0));
-  $('#dist').textContent=fmt(d);
+  if(!p){$('#dist').textContent='';$('#status').textContent=geoMsg||'Finding you. Step outside if you are indoors.';$('#status').style.color='var(--mute)';$('#acc').textContent='';return}
+  const d=dist(p,st),b=bearing(p,st),h=curHeading(),r=st.radius/FT;
+  tArrow=b-(h||0);tRing=-(h||0);
   const ratio=d/r;
-  $('#status').textContent=ratio<=1?"You're in the area":ratio<3?'Very close. Head '+cardinal(b):ratio<10?'Getting warmer. Head '+cardinal(b):'Keep walking '+cardinal(b);
-  $('#acc').textContent=(h==null&&!test.on?'No compass sensor, so the arrow points relative to north. ':'')+(p.acc?'GPS accuracy about '+Math.round(p.acc*FT)+' ft':'');
-  if(ratio<=1&&!P.revealed){P.revealed=true;save();renderHunt()}
+  const t=Math.max(0,Math.min(1,1-(ratio-1)/14));
+  $('#arrowShape').setAttribute('fill',warmth(t));
+  $('#status').style.color='var(--ink)';
+  $('#status').textContent=ratio<=1?"You're in the area!":ratio<3?'🔥 Hot! Head '+cardinal(b):ratio<7?'☀️ Warm. Head '+cardinal(b):ratio<16?'🌤️ Cool. Head '+cardinal(b):'❄️ Cold. Keep walking '+cardinal(b);
+  $('#dist').textContent=DEBUG?fmt(d):'';
+  $('#acc').textContent=DEBUG?(h==null&&!test.on?'No compass sensor. ':'')+(p.acc?'GPS accuracy about '+Math.round(p.acc*FT)+' ft':''):(h==null&&!test.on?'No compass sensor, so the arrow points relative to north.':'');
+  if(ratio<=1){P.revealed=true;save();buzz();renderHunt()}
 }
-$('#hereBtn').onclick=()=>{S.progress.revealed=true;save();renderHunt()};
-$('#foundBtn').onclick=()=>{const P=S.progress,st=S.stops[P.idx];P.found.push(st.piece||('Stop '+(P.idx+1)));P.idx++;P.revealed=false;save();renderHunt()};
-$('#restart').onclick=()=>{if($('#restart').dataset.sure){S.progress={idx:0,revealed:false,found:[]};save();delete $('#restart').dataset.sure;$('#restart').textContent='Start the hunt over';$('#win').hidden=true;$('#ans').value='';$('#ansMsg').textContent='';renderHunt()}else{$('#restart').dataset.sure=1;$('#restart').textContent='Tap again to confirm'}};
-$('#checkBtn').onclick=()=>{
-  if(cleanLetters($('#ans').value)===cleanLetters(S.settings.answer)){$('#ansMsg').textContent='';$('#winText').textContent=S.settings.finalMsg;$('#win').hidden=false}
-  else{$('#win').hidden=true;$('#ansMsg').textContent='Not quite. Try again.'}};
+$('#hereBtn').onclick=()=>{P.revealed=true;save();renderHunt()};
+$('#foundBtn').onclick=()=>{
+  const st=CFG.stops[P.idx];P.found.push(st.piece);P.idx++;P.revealed=false;save();
+  confetti(P.idx>=CFG.stops.length?70:28);
+  toast(P.idx>=CFG.stops.length?'All five stamps! Time to solve it 🗝️':st.icon+' Stamp collected!');
+  renderHunt();window.scrollTo({top:0,behavior:'smooth'});
+};
 
-/* ---------- test mode ---------- */
-$('#testOn').onchange=e=>{test.on=e.target.checked;if(test.on&&!test.pos){const p=parseCoords($('#testCoords').value);if(p)test.pos=p}renderHunt()};
-$('#testCoords').oninput=e=>{const p=parseCoords(e.target.value);if(p){test.pos=p;updateLive()}};
-$('#testHead').oninput=e=>{test.heading=+e.target.value;$('#hv').textContent=e.target.value;updateLive()};
-function setTest(p){test.pos=p;$('#testCoords').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);if(!test.on){test.on=true;$('#testOn').checked=true}renderHunt()}
-$('#testAway').onclick=()=>{const st=S.stops[S.progress.idx];if(st&&st.lat!=null)setTest(offsetSouth(st,1000/FT))};
-$('#testAt').onclick=()=>{const st=S.stops[S.progress.idx];if(st&&st.lat!=null)setTest({lat:st.lat,lng:st.lng})};
+/* ---- the puzzle ---- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function clueHTML(text){
+  const z=CFG.puzzle;let h=esc(text);
+  h=h.replace(new RegExp('\\b('+z.fodder.map(escRe).join('|')+')\\b','gi'),m=>'\u0001'+m+'\u0002');
+  h=h.replace(new RegExp('\\b('+z.indicators.map(escRe).join('|')+')\\b','gi'),m=>'\u0003'+m+'\u0004');
+  h=h.replace(new RegExp(escRe(esc(z.definition)),'i'),m=>'\u0005'+m+'\u0006');
+  return h.replace(/\u0001/g,'<span class="fod">').replace(/\u0003/g,'<span class="ind">').replace(/\u0005/g,'<span class="def">').replace(/[\u0002\u0004\u0006]/g,'</span>');
+}
+function renderPuzzle(){
+  $('#finalClue').innerHTML=clueHTML(P.found.join(' '));
+  const box=$('#clueBox');box.classList.toggle('show-def',P.hints.def);box.classList.toggle('show-ind',P.hints.ind);box.classList.toggle('show-fod',P.hints.fod);
+  ['def','ind','fod'].forEach(k=>$('#p'+k[0].toUpperCase()+k.slice(1)).classList.toggle('on',P.hints[k]));
+  const H=$('#hints');H.innerHTML='';
+  const names={def:'Definition',ind:'Indicator',fod:'Fodder'};
+  ['def','ind','fod'].forEach(k=>{if(P.hints[k]){const d=document.createElement('div');d.className='hint '+k;d.innerHTML='<b>'+names[k]+'</b>';d.appendChild(document.createTextNode(CFG.puzzle.hints[k]));H.appendChild(d)}});
+  if(P.hints.letters){const d=document.createElement('div');d.className='hint fod';d.innerHTML='<b>The first letters, in order</b>';const l=document.createElement('div');l.className='letters';l.textContent=CFG.puzzle.fodder.map(w=>w[0].toUpperCase()).join('');d.appendChild(l);const t=document.createElement('div');t.className='note';t.textContent='Now unscramble them. (10)';d.appendChild(t);H.appendChild(d)}
+  $('#lettersBtn').hidden=!(P.hints.fod&&P.hints.ind)||P.hints.letters;
+  if(P.solved){showWin(false)}
+  drawBoxes();
+}
+function toggleHint(k){P.hints[k]=!P.hints[k];save();renderPuzzle()}
+$('#pDef').onclick=()=>toggleHint('def');$('#pInd').onclick=()=>toggleHint('ind');$('#pFod').onclick=()=>toggleHint('fod');
+$('#lettersBtn').onclick=()=>{P.hints.letters=true;save();renderPuzzle()};
 
-/* start on setup until every stop has a location */
-if(S.stops.some(s=>s.lat==null)&&S.progress.idx===0)show('setup');else show('hunt');
+function drawBoxes(cls){
+  const v=cleanLetters($('#ans').value).slice(0,10);const b=$('#boxes');b.innerHTML='';b.className='boxes'+(cls?' '+cls:'');
+  for(let i=0;i<10;i++){const s=document.createElement('div');s.className='bx'+(v[i]?' f':'');s.textContent=v[i]||'';if(cls==='good')s.style.animationDelay=(i*60)+'ms';b.appendChild(s)}
+}
+$('#ans').addEventListener('input',()=>{if(P.solved)return;$('#ansMsg').textContent='';drawBoxes()});
+$('#ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+$('#boxes').addEventListener('click',()=>$('#ans').focus());
+function showWin(fx){$('#winText').textContent=CFG.finalMsg;$('#win').hidden=false;$('#ans').value=CFG.answer;$('#ans').disabled=true;$('#checkBtn').hidden=true;$('#ansMsg').textContent='';if(fx){confetti(110);buzz()}$('#win').scrollIntoView({behavior:'smooth',block:'center'})}
+function check(){
+  const v=cleanLetters($('#ans').value);
+  if(!v){$('#ansMsg').className='msg bad';$('#ansMsg').textContent='Type your answer first.';return}
+  if(v===cleanLetters(CFG.answer)){P.solved=true;save();$('#ansMsg').className='msg';drawBoxes('good');showWin(true);return}
+  P.tries++;save();
+  drawBoxes('shake bad');setTimeout(()=>drawBoxes(),600);
+  const m=$('#ansMsg');m.className='msg bad';
+  m.textContent=v.length<10?'Not quite. The answer has 10 letters.':P.tries<3?'Not quite. Try again!':'Not yet. The hint buttons are there for a reason.';
+}
+$('#checkBtn').onclick=check;
+
+/* ---- debug only (open the page with #debug on the end) ---- */
+if(DEBUG){
+  $('#dbg').hidden=false;
+  const parse=t=>{const m=String(t).match(/(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)/);return m?{lat:+m[1],lng:+m[2]}:null};
+  $('#testOn').onchange=e=>{test.on=e.target.checked;if(test.on&&!test.pos){const p=parse($('#testCoords').value);if(p)test.pos=p}renderHunt()};
+  $('#testCoords').oninput=e=>{const p=parse(e.target.value);if(p){test.pos=p;updateLive()}};
+  $('#testHead').oninput=e=>{test.heading=+e.target.value;$('#hv').textContent=e.target.value;updateLive()};
+  const setTest=p=>{test.pos=p;$('#testCoords').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);if(!test.on){test.on=true;$('#testOn').checked=true}renderHunt()};
+  $('#testAway').onclick=()=>{const st=CFG.stops[P.idx];if(st)setTest({lat:st.lat-(1000/FT)/111320,lng:st.lng})};
+  $('#testAt').onclick=()=>{const st=CFG.stops[P.idx];if(st)setTest({lat:st.lat,lng:st.lng})};
+  $('#jump').onclick=()=>{P.found=CFG.stops.map(s=>s.piece);P.idx=CFG.stops.length;P.revealed=false;save();renderHunt()};
+  $('#restart').onclick=()=>{P={idx:0,revealed:false,found:[],hints:{def:false,ind:false,fod:false,letters:false},tries:0,solved:false};save();$('#win').hidden=true;$('#ans').value='';$('#ans').disabled=false;$('#checkBtn').hidden=false;$('#ansMsg').textContent='';renderHunt()};
+}
+renderHunt();
 </script>
 </body>
 </html>
