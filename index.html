@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f8f0dc;--card:#fffbef;--ink:#23402a;--mute:#77735f;--line:#e4d8b5;--accent:#e4694f;--btn:#264a2e;--btn-ink:#fff;--green:#3d7a4a;--chip:#efe4c4;--def:#4f9a52;--ind:#e0952f;--fod:#3d4fb0;--good:#3d7a4a;--bad:#d4543a;--note:#fbe8a0;--teal:#7fc4b8;--navy:#2e3182;--coral:#e8735a;--sun:#f2d46b;--grass:#7bb662;--plum:#9a7bd0;--disp:"Oswald","Avenir Next Condensed","DIN Condensed","Arial Narrow",Impact,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#13251a;--card:#1b3123;--ink:#f4ead0;--mute:#b3b08f;--line:#2f4a37;--accent:#f08468;--btn:#f4ead0;--btn-ink:#15301f;--green:#8fcf9a;--chip:#25402e;--def:#8fcf9a;--ind:#f0b060;--fod:#9aa8f2;--good:#8fcf9a;--bad:#f08a70;--note:#4a4524}}
+@media(prefers-color-scheme:dark){:root{--bg:#13251a;--card:#1b3123;--ink:#f4ead0;--mute:#b3b08f;--line:#2f4a37;--accent:#f08468;--btn:#f4ead0;--btn-ink:#15301f;--green:#8fcf9a;--chip:#25402e;--def:#8fcf9a;--ind:#f0b060;--fod:#9aa8f2;--good:#8fcf9a;--bad:#f08a70;--note:#fbe8a0}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -19,7 +19,32 @@ header svg{display:block;width:100%;height:auto}
 .title{padding:6px 12px 14px}
 h1{font:700 clamp(28px,9.2vw,42px)/1.05 var(--disp);margin:0;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
 .sub{font:500 13px var(--disp);color:var(--mute);letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+
+.yn{display:flex;gap:12px;margin-top:14px}
+.yn button{flex:1}
+button.primary.yes{background:var(--good);color:#fff}
+button.primary.no{background:var(--coral);color:#fff}
+.bearwrap{position:fixed;inset:0;z-index:50;background:#13251a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:hidden}
+.bearwrap[hidden]{display:none}
+.bearscene{position:relative;width:min(300px,80vw);height:min(420px,60vh)}
+.bearscene svg{position:absolute;left:0;right:0;bottom:-10%;width:100%;transform:translateY(120%);transition:transform .9s cubic-bezier(.2,.9,.3,1.1)}
+.bearscene.in svg{transform:translateY(0)}
+.phone{position:absolute;left:50%;top:2%;width:38%;aspect-ratio:9/17;margin-left:-19%;background:#222;border:5px solid #555;border-radius:18px;display:flex;align-items:center;justify-content:center;transition:transform .5s ease-in,opacity .4s}
+.phone .screen{font:700 12px/1.1 var(--disp);color:#f4ead0;text-align:center;text-transform:uppercase;padding:6px}
+.bearscene.in .phone{transform:translateY(100%) scale(.9)}
+.bearscene.eaten .phone{transform:translateY(185%) scale(.4);opacity:0}
+.bearscene.chomp svg{animation:chomp .35s 4}
+#jaw{transform-origin:120px 168px}
+.bearscene.chomp #jaw{animation:jaw .35s 4}
+@keyframes chomp{50%{transform:translateY(-4%) scale(1.04)}}
+@keyframes jaw{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1.2)}}
+.bubble{position:absolute;left:50%;top:-4%;transform:translateX(-50%);background:#fbe8a0;color:#1f1d0c;font:700 22px var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:14px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.bubble.on{opacity:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+body.compact header svg,body.compact .sub{display:none}
+body.compact header{margin-bottom:10px;border-radius:16px}
+body.compact .title{padding:8px 12px}
+body.compact h1{font-size:20px;letter-spacing:.06em}
 .center{text-align:center}
 input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 button{font:inherit;cursor:pointer}
@@ -50,8 +75,8 @@ button.link{border:0;background:none;color:var(--mute);text-decoration:underline
 
 .stoplabel{text-align:center;font:500 14px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .hintnote{background:var(--note);color:#2b2a14;border:1px solid rgba(0,0,0,.12);border-radius:6px 18px 6px 18px;padding:14px 16px;margin:8px 0 14px;transform:rotate(-.8deg);box-shadow:0 3px 0 rgba(0,0,0,.08)}
-.hintnote .eyebrow{color:#6d6638}
-.hintnote .txt{font:500 21px/1.35 "Bradley Hand","Noteworthy","Marker Felt","Segoe Print",Georgia,cursive;margin:0}
+.hintnote .eyebrow{color:#5c5528}
+.hintnote .txt{color:#1f1d0c;font:600 21px/1.35 "Bradley Hand","Noteworthy","Marker Felt","Segoe Print",Georgia,cursive;margin:0}
 
 .compass{width:min(74vw,290px);margin:4px auto 0}
 .compass svg{width:100%;height:auto;display:block}
@@ -162,7 +187,28 @@ button.link{border:0;background:none;color:var(--mute);text-decoration:underline
     <button class="primary" id="checkBtn">Check</button>
     <div class="msg" id="ansMsg"></div>
   </div>
-  <div class="card win" id="win" hidden><p class="big" id="winText" style="margin:0"></p></div>
+  <div class="card win" id="win" hidden><p class="big" id="winText" style="margin:0"></p>
+  <div class="yn" id="yn"><button class="primary yes" id="yesBtn">Yes</button><button class="primary no" id="noBtn">No</button></div>
+  <p class="big" id="yesMsg" hidden style="margin:10px 0 0"></p></div>
+<div id="bear" class="bearwrap" hidden>
+  <div class="bearscene">
+    <svg id="bearSvg" viewBox="0 0 240 240" aria-hidden="true">
+      <circle cx="46" cy="52" r="30" fill="#6b4a2f"/><circle cx="194" cy="52" r="30" fill="#6b4a2f"/>
+      <circle cx="46" cy="52" r="15" fill="#c79a6b"/><circle cx="194" cy="52" r="15" fill="#c79a6b"/>
+      <circle cx="120" cy="120" r="98" fill="#7c5638"/>
+      <ellipse cx="120" cy="158" rx="52" ry="40" fill="#c79a6b"/>
+      <circle cx="82" cy="100" r="11" fill="#1d1208"/><circle cx="158" cy="100" r="11" fill="#1d1208"/>
+      <circle cx="85" cy="97" r="3.5" fill="#fff"/><circle cx="161" cy="97" r="3.5" fill="#fff"/>
+      <path d="M62 80q20-14 40-2M138 78q20-12 40 2" stroke="#1d1208" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="120" cy="140" rx="17" ry="12" fill="#1d1208"/>
+      <g id="jaw"><path d="M86 168Q120 214 154 168Q120 178 86 168Z" fill="#8c2b2b" stroke="#1d1208" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M98 172l6 12 6-10M130 172l6 10 6-12" fill="#fffbef" stroke="#1d1208" stroke-width="2"/></g>
+    </svg>
+    <div class="phone" id="phone"><div class="screen">Cache Me If You Can</div></div>
+    <div class="bubble" id="bubble"></div>
+  </div>
+  <button class="primary" id="bearBack" hidden>Okay, okay... ask again</button>
+</div>
 </div>
 
 <details id="dbg" class="card" hidden>
@@ -274,6 +320,7 @@ function renderTrail(){const t=$('#trail');t.innerHTML='';
   CFG.stops.forEach((s,i)=>{const d=document.createElement('div');d.className='dot'+(i<P.idx?' done':i===P.idx?' now':'');d.textContent=i<P.idx?s.icon:String(i+1);if(i<P.idx)d.style.background=PAL[i%PAL.length];t.appendChild(d)})}
 function renderHunt(){
   const n=CFG.stops.length,done=P.idx>=n,live=sensing||test.on;
+  document.body.classList.toggle('compact',live||P.idx>0);
   renderTrail();
   $('#board').innerHTML='';
   P.found.forEach((w,i)=>{const d=document.createElement('span');d.className='chip';d.style.background=PAL[i%PAL.length];d.textContent=w;$('#board').appendChild(d)});
@@ -348,7 +395,22 @@ function drawBoxes(cls){
 $('#ans').addEventListener('input',()=>{if(P.solved)return;$('#ansMsg').textContent='';drawBoxes()});
 $('#ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
 $('#boxes').addEventListener('click',()=>$('#ans').focus());
-function showWin(fx){$('#winText').textContent=CFG.finalMsg;$('#win').hidden=false;$('#ans').value=CFG.answer;$('#ans').disabled=true;$('#checkBtn').hidden=true;$('#ansMsg').textContent='';if(fx){confetti(110);buzz()}$('#win').scrollIntoView({behavior:'smooth',block:'center'})}
+function showWin(fx){$('#yn').hidden=false;$('#yesMsg').hidden=true;$('#winText').textContent=CFG.finalMsg;$('#win').hidden=false;$('#ans').value=CFG.answer;$('#ans').disabled=true;$('#checkBtn').hidden=true;$('#ansMsg').textContent='';if(fx){confetti(110);buzz()}$('#win').scrollIntoView({behavior:'smooth',block:'center'})}
+
+function yes(){$('#yn').hidden=true;const m=$('#yesMsg');m.hidden=false;m.textContent='YES! 🎉 Best answer ever.';confetti(160);buzz();[500,1200,2000].forEach(t=>setTimeout(()=>confetti(90),t))}
+function noBear(){
+  const w=$('#bear'),sc=w.querySelector('.bearscene'),b=$('#bubble'),back=$('#bearBack');
+  sc.className='bearscene';b.className='bubble';back.hidden=true;$('#phone').style.display='';
+  w.hidden=false;void sc.offsetWidth;
+  setTimeout(()=>sc.classList.add('in'),50);
+  setTimeout(()=>{b.textContent='Ooh, a snack!';b.classList.add('on')},1000);
+  setTimeout(()=>{b.classList.remove('on');sc.classList.add('chomp');try{navigator.vibrate&&navigator.vibrate([120,60,120,60,120,60,200])}catch(e){}},1800);
+  setTimeout(()=>{sc.classList.add('eaten')},2600);
+  setTimeout(()=>{b.textContent='CRUNCH';b.classList.add('on')},3300);
+  setTimeout(()=>{sc.classList.remove('chomp');b.textContent='*burp*  Phone eaten.';back.hidden=false},3300+1400);
+}
+$('#yesBtn').onclick=yes;$('#noBtn').onclick=noBear;
+$('#bearBack').onclick=()=>{$('#bear').hidden=true};
 function check(){
   const v=cleanLetters($('#ans').value);
   if(!v){$('#ansMsg').className='msg bad';$('#ansMsg').textContent='Type your answer first.';return}
