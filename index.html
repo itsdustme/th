@@ -211,7 +211,7 @@ $('#imp').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('
 $('#wipe').onclick=()=>{if($('#wipe').dataset.sure){S=JSON.parse(JSON.stringify(DEFAULT));save();delete $('#wipe').dataset.sure;$('#wipe').textContent='Clear everything';renderSetup()}else{$('#wipe').dataset.sure=1;$('#wipe').textContent='Tap again to confirm'}};
 
 /* ---------- sensors ---------- */
-let pos=null,heading=null,sensing=false,watchId=null,test={on:false,pos:null,heading:0};
+let geoMsg='',pos=null,heading=null,sensing=false,watchId=null,test={on:false,pos:null,heading:0};
 const curPos=()=>test.on?test.pos:pos;
 const curHeading=()=>test.on?test.heading:heading;
 function onOri(e){let h=null;
@@ -223,8 +223,8 @@ $('#start').onclick=async()=>{
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')note.textContent='Compass access was denied, so the arrow will point relative to north.'}}catch(e){}
   window.addEventListener('deviceorientationabsolute',onOri,true);window.addEventListener('deviceorientation',onOri,true);
   if(!navigator.geolocation){note.textContent=geoErr();return}
-  sensing=true;renderHunt();
-  watchId=navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};updateLive()},err=>{sensing=false;$('#sensorNote').textContent=geoErr(err);renderHunt()},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+  sensing=true;geoMsg='';$('#sensorNote').style.color='';renderHunt();
+  watchId=navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};updateLive()},err=>{geoMsg=geoErr(err)+' (error '+err.code+')';if(err.code===1){sensing=false;$('#sensorNote').textContent=geoMsg;$('#sensorNote').style.color='var(--warm)';renderHunt()}else{updateLive()}},{enableHighAccuracy:true,maximumAge:5000,timeout:60000});
 };
 
 /* ---------- hunt ---------- */
@@ -252,7 +252,7 @@ function updateLive(){
   const st=S.stops[P.idx],p=curPos();
   if(P.revealed){$('#dist').textContent='';$('#status').textContent='';$('#acc').textContent='';return}
   if(st.lat==null){$('#dist').textContent='No location set';$('#status').textContent='Add coordinates in Setup, or tap "I\'m here".';$('#acc').textContent='';return}
-  if(!p){$('#dist').textContent='Finding you...';$('#status').textContent='Waiting for GPS';$('#acc').textContent='';return}
+  if(!p){$('#dist').textContent='Finding you...';$('#status').textContent=geoMsg||'Waiting for GPS. Step outside if you are indoors.';$('#acc').textContent='';return}
   const d=dist(p,st),b=bearing(p,st),h=curHeading(),r=(st.radius||S.settings.radius)/FT;
   rot=spin($('#arrow'),rot,b-(h||0));ringRot=spin($('#ring'),ringRot,-(h||0));
   $('#dist').textContent=fmt(d);
